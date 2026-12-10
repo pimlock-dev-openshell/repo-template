@@ -1,1 +1,5 @@
+# In an extension repository, replace the owner on the first line with the
+# extension's <name>-maintainers team. Core maintainers keep /.github/,
+# because CI runs on the organization's runners and holds its tokens.
 * @pimlock-dev-openshell/core-maintainers
+/.github/ @pimlock-dev-openshell/core-maintainers

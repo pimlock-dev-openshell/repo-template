@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 [project]
-name = "extension-template"
+name = "repo-template"
 version = "0.0.0"
 description = "OpenShell supervisor middleware template"
 requires-python = ">=3.13"

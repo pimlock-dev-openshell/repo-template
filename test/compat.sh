@@ -52,5 +52,5 @@ SANDBOX_CREATED=1
 out="$("${CLI[@]}" sandbox exec --name "$SANDBOX" --no-tty -- \
   curl -sS --max-time 20 "http://host.openshell.internal:$UPSTREAM_PORT/headers" 2>>"$LOG_DIR/checks.log")" ||
   fail "request reaches the upstream"
-grep -Fqx 'x-extension-template: hello' <<<"$out" || fail "the extension adds its header: $out"
+grep -Fqx 'x-repo-template: hello' <<<"$out" || fail "the extension adds its header: $out"
 pass "the extension adds its header"

@@ -1,12 +1,12 @@
 # Extension template
 
-Template for a new OpenShell extension repository. It holds a working Python supervisor middleware that adds the header `x-extension-template: hello` to every request its policy covers, so a repository created from it passes CI from its first commit.
+Template for a new OpenShell extension repository. It holds a working Python supervisor middleware that adds the header `x-repo-template: hello` to every request its policy covers, so a repository created from it passes CI from its first commit.
 
 ## Starting a new extension
 
-1. Create the repository from this template in the organization. Use the extension's name as the repository name.
-2. Replace `extension-template` with the extension's name in `extension.toml`, `pyproject.toml`, `middleware.py`, `deploy/`, and `test/`.
-3. Set `.github/CODEOWNERS` to the extension's maintainers team, such as `* @pimlock-dev-openshell/<name>-maintainers`.
+1. Add the extension to [infra](https://github.com/pimlock-dev-openshell/infra#adding-an-extension). Its apply creates the repository from this template, with the extension's name.
+2. Replace `repo-template` with the extension's name in `extension.toml`, `pyproject.toml`, `middleware.py`, `deploy/`, and `test/`.
+3. In `.github/CODEOWNERS`, change the first line to the extension's maintainers team, such as `* @pimlock-dev-openshell/<name>-maintainers`. Keep the `/.github/` line: core maintainers review CI changes.
 4. Change `middleware.py`, its tests, and `test/compat.sh`.
 5. Ask the sponsor to add the extension to the [community index](https://github.com/pimlock-dev-openshell/community).
 
