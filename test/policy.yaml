@@ -6,9 +6,9 @@
 version: 1
 
 network_middlewares:
-  extension-template:
+  repo-template:
     name: Extension template
-    middleware: extension-template
+    middleware: repo-template
     order: 10
     on_error: fail_closed
     endpoints:

@@ -10,14 +10,14 @@ request_headers once for every request the policy covers.
 
 from protos import middleware_pb2 as pb
 
-NAME = "extension-template"
-HEADER = "x-extension-template"
+NAME = "repo-template"
+HEADER = "x-repo-template"
 
 
 def validate_config(config: dict) -> str | None:
     """Return why a policy's configuration is invalid, or None to accept it."""
     if config:
-        return "extension-template takes no configuration"
+        return "repo-template takes no configuration"
     return None
 
 
