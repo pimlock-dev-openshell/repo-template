@@ -1,26 +1,26 @@
-# Extension template
+# Project template
 
-Template for a new OpenShell extension repository. It holds a working Python supervisor middleware that adds the header `x-repo-template: hello` to every request its policy covers, so a repository created from it passes CI from its first commit.
+Template for a new OpenShell community project. A project is one repository built around one use case, and can hold several extensions in any mix of languages. The template holds one working Python supervisor middleware that adds the header `x-repo-template: hello` to every request its policy covers, so a repository created from it passes CI from its first commit.
 
-## Starting a new extension
+## Starting a new project
 
-1. The sponsor adds the extension to the private infra repository. Its apply creates the repository from this template, with the extension's name.
-2. Replace `repo-template` with the extension's name in `extension.toml`, `pyproject.toml`, `middleware.py`, `deploy/`, and `test/`.
-3. In `.github/CODEOWNERS`, change the first line to the extension's maintainers team, such as `* @pimlock-dev-openshell/<name>-maintainers`. Keep the `/.github/` line: core maintainers review CI changes.
+1. The sponsor adds the project to the private infra repository. Its apply creates the repository from this template, with the project's name.
+2. Replace `repo-template` with the project's name in `extension.toml`, `pyproject.toml`, `middleware.py`, `deploy/`, and `test/`.
+3. In `.github/CODEOWNERS`, change the first line to the project's maintainers team, such as `* @pimlock-dev-openshell/<name>-maintainers`. Keep the `/.github/` line: core maintainers review CI changes.
 4. Change `middleware.py`, its tests, and `test/compat.sh`.
-5. Ask the sponsor to add the extension to the [community index](https://github.com/pimlock-dev-openshell/community).
+5. Ask the sponsor to add the project to the [community index](https://github.com/pimlock-dev-openshell/community).
 
-The template is Python. A Rust extension follows the same [repository contract](https://github.com/pimlock-dev-openshell/workflows#extension-repository-contract); [content-guard](https://github.com/pimlock-dev-openshell/content-guard) is one.
+The template is Python. A project in another language, or with several extensions, follows the same [repository contract](https://github.com/pimlock-dev-openshell/workflows#project-repository-contract); [content-guard](https://github.com/pimlock-dev-openshell/content-guard) is a Rust one.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `middleware.py` | What the extension does to each request. Change this file. |
+| `middleware.py` | What the middleware does to each request. Change this file. |
 | `server.py` | The gRPC service, the `Describe` handshake, and the HTTP hook stream. |
 | `protos.py` | Loads the stubs that `make protos` generates from `proto/` into `gen/`. |
 | `extension.toml` | Metadata the shared workflows read. |
-| `.openshell-version` | The OpenShell release the extension builds and tests against. |
+| `.openshell-version` | The OpenShell release the project builds and tests against. |
 | `proto/` | Protos copied from that release. Don't edit them. |
 | `deploy/` | The gateway registration and a sample policy. |
 | `test/compat.sh` | Checks that run against a released gateway in CI. |
