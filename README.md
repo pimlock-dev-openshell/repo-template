@@ -4,7 +4,7 @@ Template for a new OpenShell extension repository. It holds a working Python sup
 
 ## Starting a new extension
 
-1. Add the extension to [infra](https://github.com/pimlock-dev-openshell/infra#adding-an-extension). Its apply creates the repository from this template, with the extension's name.
+1. The sponsor adds the extension to the private infra repository. Its apply creates the repository from this template, with the extension's name.
 2. Replace `repo-template` with the extension's name in `extension.toml`, `pyproject.toml`, `middleware.py`, `deploy/`, and `test/`.
 3. In `.github/CODEOWNERS`, change the first line to the extension's maintainers team, such as `* @pimlock-dev-openshell/<name>-maintainers`. Keep the `/.github/` line: core maintainers review CI changes.
 4. Change `middleware.py`, its tests, and `test/compat.sh`.
